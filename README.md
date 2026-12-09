@@ -1,39 +1,37 @@
 # PM Accelerator Weather App
 
-A terminal app by Javad Yousefian that uses Open-Meteo to look up current weather and daily forecasts in Celsius. You can save forecasts, view history, update or delete saved forecasts, and export them to CSV.
+By Javad Yousefian
 
-## Run the app
+I made this for PM Accelerator's AI Engineer internship assessment. My first goal was to print the temperature in Vancouver. Later, when I wanted to check tomorrow's weather in Langley, the app asked me for a start date and an end date. Typing the same date twice felt awkward, so I added a one-day option.
 
-Use Python 3.11 or newer to run the app and tests. No third-party packages or API key are needed. Weather lookups need an internet connection.
+## Run it
 
-Open a terminal in the project folder and run:
+I tested it on my Mac with Python 3.13.5. You'll need Python 3.11 or newer. Open a terminal in the project folder and run this command.
 
 ```sh
 python3 weather.py
 ```
 
-Follow the numbered menus. Type `0` at any prompt to return to the main menu, or choose `7. Exit` to close the app. Deleting a forecast requires typing exactly `y` at the confirmation prompt.
+Weather lookups need internet access. The app uses Python's built-in libraries and can get data from Open-Meteo without an API key.
 
-## Example: Vancouver forecast
+## Try it with Vancouver
 
-1. Choose `1. Get weather` and enter `Vancouver`. If several places appear, choose Vancouver, British Columbia, Canada.
-2. Choose `3. Forecast for one day` in the weather-type menu.
-3. Enter today's date in `YYYY-MM-DD` format. If the API rejects the date, choose a new date from the allowed range shown. The app displays the city, date, low, and high, and saves the forecast. Note its saved request ID.
-4. Back at the main menu, choose `2. View history`, then enter that ID to see the saved daily temperatures.
-5. Choose `5. Export saved forecast to CSV`, then enter the same ID. The app prints the full path to the CSV file.
+1. Choose **1. Get weather**, type `Vancouver`, and pick **Vancouver, British Columbia, Canada** from the list.
+2. Choose **3. Forecast for one day** and type tomorrow's date as `YYYY-MM-DD`. You'll get the low and high in Celsius and a forecast ID.
+3. Use that ID in **2. View history** to see the forecast again. To get a file you can open in a spreadsheet, choose **5. Export saved forecast to CSV** and enter the same ID. The terminal prints the file path.
 
-## Saved files
+If you pick the wrong place, type `0` to get back to the main menu. Choose **7. Exit** to quit.
 
-The SQLite database, `weather.db`, is created when needed beside `weather.py`. It keeps saved forecast requests and their daily temperatures between runs. Current weather lookups are not saved.
+## Where the data goes
 
-CSV exports are saved in the same folder as `forecast_<id>.csv`. Each contains one row per day, in date order, with columns `city`, `date`, `low`, `high`, `low_unit`, and `high_unit`. Exporting the same ID again replaces its CSV file. History and exports use saved data without fetching new weather.
+The app keeps forecasts in `weather.db`, a SQLite database beside `weather.py`. You can look up, update, or delete a saved forecast using its ID. A current temperature lookup just prints the temperature.
 
-## Run the tests
+If you export forecast 6, look for `forecast_6.csv` in that same folder. There's one row per day. History and CSV exports both use the temperatures saved at the time, so you can check what the app predicted even after the live forecast changes. Exporting the same ID again replaces the CSV.
 
-From the project folder, run:
+## Tests
 
 ```sh
 python3 -m unittest -v
 ```
 
-Tests use simulated API responses and temporary databases and CSV files. They check date retries, one-day saving, history and export, deletion and rollback, and returning to the main menu without changing saved data.
+The tests use sample weather data and a temporary database. One thing I checked by hand, too, was starting an update for Langley and typing `0` at the end-date prompt. When I opened history again, both original days were still there.
